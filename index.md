@@ -27,11 +27,20 @@ Debian Installer の Automated Install 機能を使用します。
 6. Preseed ファイルの URL 入力画面が表示されたら、以下を指定する。
 
    ```text
-   https://<GitHubユーザー名>.github.io/<リポジトリ名>/debian/preseed.cfg
+   https://js4000all.github.io/ops-automated-install/debian/preseed.cfg?hostname=gw0&authorized_keys=https://github.com/js4000all.keys
    ```
 
 7. インストーラーが `preseed.cfg` を取得し、設定内容に従って自動インストールを開始する。
 8. インストールが完了したら、USB メモリを取り外し、インストール先の OS を起動する。
+
+### URL パラメータ
+
+- `authorized_keys` (必須): 信頼できる HTTPS URL、または preseed.cfg のディレクトリからの相対パス (例: `keys/admin.pub`)。通常の OpenSSH 公開鍵を1行に1個記述したファイルを指定する。鍵オプション付きの行は未対応。
+- `hostname` (任意): 1〜63文字の英数字・ハイフン (先頭・末尾のハイフン不可)。省略時は `debian-server`。
+- PoC では URL エンコード、鍵取得先のクエリやフラグメント、未知・重複パラメータは未対応。
+- 鍵取得に失敗した場合は初期処理をエラー終了する。インストーラーのエラーを無視して続行しないこと。
+- 初回起動後は `ssh user1@<hostname または IP>` で鍵認証する。パスワード認証は無効、user1 はパスワード不要の sudo を利用できる。
+- URL 保持、HTTPS 取得、初期処理の失敗時の停止、最終的な鍵認証・ホスト名は実機で要検証。
 
 ### 動作確認
 
